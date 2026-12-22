@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090d1a">
-  <meta name="description" content="Play Bingo, Bluff, Tic-Tac-Toe, Chess Royale, and Dots & Boxes — plus explore your chats with Chat Analyzer.">
+  <meta name="description" content="Join Secret Santa or play Bingo, Bluff, Tic-Tac-Toe, Chess Royale, and Dots & Boxes — plus explore your chats with Chat Analyzer.">
   <title>Fun Games — Your Little Internet Arcade</title>
   <style>
     :root {
@@ -102,6 +102,41 @@
     .float-stats { right: -5px; bottom: 5px; transform: rotate(5deg); }
     .float-stats .chip-symbol { background: rgba(100,221,196,.13); }
     .float-star { position: absolute; color: #d6c4ff; font-size: 27px; right: 3px; top: 32px; }
+
+    /* Holiday feature */
+    .santa-shortcut { color: #ffdb9d; }
+    .santa-shortcut span:first-child { margin: 0 4px 0 0; }
+    .santa-shortcut:hover { color: #fff2d8; }
+    .card.holiday { grid-column: 1 / -1; border-color: #59649080; background: linear-gradient(115deg, #142950, #181f38 62%, #14192d); }
+    .holiday:hover { border-color: #ffda9899; }
+    .holiday .card-art { background: #12316b url("./secret-santa/village.webp") center 70% / cover no-repeat; }
+    .holiday .card-type { background: #071c47a8; color: #ffe3aa; }
+    .holiday .art-symbol, .holiday .art-glow { display: none; }
+    .holiday .sleigh { position: absolute; bottom: 6%; height: 90%; width: 94%; object-fit: contain; filter: drop-shadow(0 11px 8px #06164160); }
+    .holiday .snow { position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, white 1px, transparent 1.9px),radial-gradient(circle, #fffd 1.5px, transparent 2.4px),radial-gradient(circle, #fffa .7px, transparent 1.4px);
+      background-size: 83px 71px, 116px 97px, 50px 57px; }
+    .holiday h3 { font-size: clamp(27px, 3vw, 35px); color: #fff3da; }
+    .holiday .play-btn { color: #311e11; background: #ffdc99; }
+    .holiday .play-btn:hover { background: #ffedc9; }
+    .holiday .card-bottom span { color: #bac7e0; }
+    @media (min-width: 761px) {
+      .card.holiday { flex-direction: row; }
+      .holiday .card-art { width: 49%; height: auto; min-height: 280px; }
+      .holiday .card-body { padding: clamp(22px, 3vw, 38px); }
+      .holiday .card-description { max-width: 480px; color: #c0cbe1; font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .holiday .snow { animation: flurries 10s linear infinite; }
+      .holiday .sleigh { animation: sleigh-ride 4.4s ease-in-out infinite; }
+      @keyframes flurries { to { background-position: 0 213px, 0 388px, 0 114px; } }
+      @keyframes sleigh-ride { 0%,100% { transform: translate(-2%, 2%) rotate(-2deg); } 50% { transform: translate(2%, -3%) rotate(1deg); } }
+    }
+    @media (max-width: 410px) {
+      .holiday .card-bottom { gap: 8px; }
+      .holiday .play-btn { font-size: 12px; padding: 11px 10px; }
+      .holiday .card-type { top: 10px; left: 10px; font-size: 9px; }
+    }
 
     /* Catalog */
     .catalog { padding: 10px 0 104px; scroll-margin-top: 32px; }
@@ -267,7 +302,7 @@
         <p class="hero-copy">Your corner of the internet for quick games, friendly challenges, and fun experiments. No fuss — just pick something and jump in.</p>
         <div class="hero-buttons">
           <a href="#collection" class="primary-btn">Explore the collection <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          <a class="secondary-link" href="https://github.com/20LuCiFeR/Fun_Games" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+          <a class="secondary-link santa-shortcut" href="./secret-santa/index.html"><span aria-hidden="true">🎁</span> Secret Santa <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-facts" aria-label="Collection features">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Browser-based</span>
@@ -289,13 +324,13 @@
 
     <section class="catalog container" id="collection" aria-labelledby="collection-title">
       <div class="section-heading">
-        <div><div class="section-kicker">Pick your next adventure</div><h2 id="collection-title">Explore the collection<span aria-hidden="true"> ✨</span></h2><p>Six little experiences. Something for every mood.</p></div>
-        <span class="total-label" id="totalCount">6 experiences</span>
+        <div><div class="section-kicker">Pick your next adventure</div><h2 id="collection-title">Explore the collection<span aria-hidden="true"> ✨</span></h2><p>Games, a gift exchange, and a tool for exploring your chats.</p></div>
+        <span class="total-label" id="totalCount">7 experiences</span>
       </div>
       <div class="toolbar">
         <div class="filters" role="group" aria-label="Filter experiences">
-          <button class="filter" data-filter="all" aria-pressed="true" type="button">All <span id="allCount">6</span></button>
-          <button class="filter" data-filter="game" aria-pressed="false" type="button">🎮 Games <span id="gamesCount">5</span></button>
+          <button class="filter" data-filter="all" aria-pressed="true" type="button">All <span id="allCount">7</span></button>
+          <button class="filter" data-filter="game" aria-pressed="false" type="button">🎮 Games <span id="gamesCount">6</span></button>
           <button class="filter" data-filter="tool" aria-pressed="false" type="button">🛠️ Tools <span id="toolsCount">1</span></button>
         </div>
         <label class="search-wrap">
@@ -322,10 +357,23 @@
        1. Upload its .html file to your GitHub repository.
        2. Add an object to GAMES below.
        3. Set category to "game" or "tool".
-       4. Choose art: "bingo", "bluff", "tictactoe", "chess", "dotsboxes", or "analyzer".
+       4. Choose art: "santa", "bingo", "bluff", "tictactoe", "chess", "dotsboxes", or "analyzer".
        The file path is RELATIVE to this index.html file.
        ========================================================== */
+    // The hosted URL must match the path in email sign-in links.
+    const santaPath = location.protocol === "file:" ? "./secret-santa/index.html" : "./secret-santa/";
+    document.querySelector(".santa-shortcut").href = santaPath;
     const GAMES = [
+      {
+        title: "Secret Santa",
+        icon: "🎁",
+        description: "Join the office gift exchange with your invitation. After the draw, come back to see who you’re shopping for.",
+        file: santaPath,
+        category: "game",
+        tags: ["Christmas", "Gift exchange", "Private reveal"],
+        art: "santa",
+        action: "Open Secret Santa"
+      },
       {
         title: "Bingo",
         icon: "🎟️", // Bingo ticket, not an 8-ball
@@ -389,6 +437,7 @@
     ];
 
     const ART = {
+      santa: `<img class="sleigh" src="./secret-santa/sleigh.webp" alt="" width="560" height="560"><div class="snow" aria-hidden="true"></div>`,
       bingo: `<div class="bingo-board" aria-hidden="true"><div class="bingo-head"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div><div class="bingo-cells">${[5,22,32,51,64,9,17,42,58,72,13,27,'★',49,67,8,29,35,54,74,2,19,39,55,63].map((n, i) => `<span class="${n === '★' ? 'free' : [0,1,6,12,18,24].includes(i) ? 'marked' : ''}">${n}</span>`).join('')}</div></div><div class="ball" aria-hidden="true">25</div>`,
       bluff: `<div class="bluff-cards" aria-hidden="true"><div class="playing-card first" data-rank="K" data-suit="♠"></div><div class="playing-card second" data-rank="A" data-suit="♥"></div><div class="playing-card third" data-rank="Q" data-suit="♣"></div></div>`,
       tictactoe: `<div class="tic-board" aria-hidden="true"><span class="win">×</span><span class="o">○</span><span></span><span class="o">○</span><span class="win">×</span><span class="o">○</span><span></span><span></span><span class="win">×</span></div>`,
@@ -433,11 +482,12 @@
     // Dynamic content uses textContent and DOM APIs so metadata can be edited safely.
     function makeCard(game) {
       const card = document.createElement("article");
-      card.className = "card";
+      const holiday = game.art === "santa";
+      card.className = holiday ? "card holiday" : "card";
 
       const artwork = document.createElement("div");
       artwork.className = `card-art ${Object.hasOwn(ART, game.art) ? game.art : "tictactoe"}`;
-      artwork.innerHTML = `<div class="art-glow"></div><span class="card-type">${game.category === "tool" ? "Fun Tool" : "Game"}</span><span class="art-symbol" aria-hidden="true"></span>${ART[game.art] || ART.tictactoe}`;
+      artwork.innerHTML = `<div class="art-glow"></div><span class="card-type">${holiday ? "Holiday special" : game.category === "tool" ? "Fun Tool" : "Game"}</span><span class="art-symbol" aria-hidden="true"></span>${ART[game.art] || ART.tictactoe}`;
       artwork.querySelector(".art-symbol").textContent = game.icon;
 
       const body = document.createElement("div");
@@ -463,11 +513,11 @@
       const bottom = document.createElement("div");
       bottom.className = "card-bottom";
       const hint = document.createElement("span");
-      hint.textContent = game.category === "tool" ? "Try it in your browser" : "Ready when you are";
+      hint.textContent = holiday ? "3–250 people" : game.category === "tool" ? "Try it in your browser" : "Ready when you are";
       const link = document.createElement("a");
       link.className = "play-btn";
       link.href = game.file;
-      link.setAttribute("aria-label", `${game.action}: ${game.title}`);
+      link.setAttribute("aria-label", holiday ? game.action : `${game.action}: ${game.title}`);
       link.textContent = game.action;
       link.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>');
       bottom.append(hint, link);
